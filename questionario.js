@@ -50,12 +50,13 @@ export const perguntas = [
                 proxima: 4
             },
             {
-                texto: "Decide explorar a narrativa da comunidade e pesquisar os impactos da IA.",
-                tipo: "trocar",
+                texto: "Investigar um áudio suspeito recebido no bairro.",
                 afirmacao: [
-                    "Decidiu conhecer os impactos da IA na comunidade."
+                    "Decidiu investigar um áudio que circulava no bairro."
                 ],
-                proxima: 7
+                tipo: "trocar",
+                proxima: 2,
+                disponivel: true
             }
         ]
     },
@@ -87,7 +88,8 @@ export const perguntas = [
                 afirmacao: [
                     "Decidiu levar suas descobertas para o debate escolar."
                 ],
-                proxima: 3
+                proxima: 1,
+                disponivel: true
             }
         ]
     },
@@ -147,12 +149,13 @@ export const perguntas = [
                 proxima: 6
             },
             {
-                texto: "Retorna à pergunta anterior para revisar suas ideias.",
-                tipo: "retornar",
+                texto: "Usar a investigação como base para orientar os moradores.",
                 afirmacao: [
-                    "Decidiu revisar suas ideias antes de continuar o trabalho."
+                    "Usou os resultados da investigação para orientar os moradores."
                 ],
-                proxima: 3
+                tipo: "trocar",
+                proxima: 8,
+                disponivel: true
             }
         ]
     },
@@ -212,12 +215,13 @@ export const perguntas = [
                 proxima: 5
             },
             {
-                texto: "Trocar para a narrativa da comunidade e compartilhar o conhecimento adquirido.",
-                tipo: "trocar",
+                texto: "Levar o material ao encontro com os moradores.",
                 afirmacao: [
-                    "Decidiu compartilhar seus conhecimentos com a comunidade."
+                    "Levou o material ao encontro com os moradores."
                 ],
-                proxima: 10
+                tipo: "trocar",
+                proxima: 10,
+                disponivel: true
             }
         ]
     },
@@ -277,12 +281,13 @@ export const perguntas = [
                 proxima: 10
             },
             {
-                texto: "Retorna à etapa anterior para revisar sua criação.",
-                tipo: "retornar",
+                texto: "Transformar o caso em uma demonstração para a turma.",
                 afirmacao: [
-                    "Decidiu revisar sua criação antes de continuar."
+                    "Transformou o caso em uma demonstração para a turma."
                 ],
-                proxima: 7
+                tipo: "trocar",
+                proxima: 4,
+                disponivel: true
             }
         ]
     },
