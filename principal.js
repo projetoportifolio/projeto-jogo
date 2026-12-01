@@ -19,6 +19,9 @@ const textoPausa = document.querySelector(".texto-pausa");
 const botaoIniciar = document.querySelector(".iniciar-btn");
 const botaoJogarNovamente = document.querySelector(".novamente-btn");
 const botaoContinuar = document.querySelector(".continuar-btn");
+const botaoCreditos = document.querySelector(".creditos-btn");
+const telaCreditos = document.querySelector(".tela-creditos");
+const botaoVoltarInicio = document.querySelector(".voltar-inicio-btn");
 
 // VERIFICAÇÃO DOS ELEMENTOS
 
@@ -34,7 +37,10 @@ const elementos = [
     textoPausa,
     botaoIniciar,
     botaoJogarNovamente,
-    botaoContinuar
+    botaoContinuar,
+    botaoCreditos,
+    telaCreditos,
+    botaoVoltarInicio
 ];
 
 if (elementos.some(elemento => elemento === null)) {
@@ -52,6 +58,8 @@ let faseDaPartida = "inicio";
 botaoIniciar.addEventListener("click", iniciaJogo);
 botaoJogarNovamente.addEventListener("click", reiniciaJogo);
 botaoContinuar.addEventListener("click", continuarPausa);
+botaoCreditos.addEventListener("click", mostraCreditos);
+botaoVoltarInicio.addEventListener("click", reiniciaJogo);
 
 // INICIAR JOGO
 
@@ -95,6 +103,9 @@ function reiniciaJogo() {
     caixaAlternativas.style.display = "none";
     caixaResultado.style.display = "none";
     caixaPausa.style.display = "none";
+    telaCreditos.style.display = "none";
+    botaoCreditos.style.display = "none";
+    botaoJogarNovamente.style.display = "inline-block";
 }
 
 // MOSTRAR PERGUNTA
@@ -161,60 +172,41 @@ function respostaSelecionada(opcaoSelecionada) {
         return;
     }
 
+    // Alternativas indisponíveis não podem ser escolhidas.
     if (opcaoSelecionada.disponivel === false) {
         return;
     }
 
-    // GAME OVER
-
     if (opcaoSelecionada.tipo === "gameover") {
-
         const afirmacao = aleatorio(opcaoSelecionada.afirmacao);
-
         historiaFinal += afirmacao + " ";
-
         mostraGameOver(opcaoSelecionada.mensagem);
-
         return;
     }
 
-    // CONFERIR DESTINO
-
     const destino = opcaoSelecionada.proxima;
 
-    if (
-        !Number.isInteger(destino) ||
-        perguntas[destino] === undefined
-    ) {
+    if (!Number.isInteger(destino) || perguntas[destino] === undefined) {
         console.error("Destino inválido:", destino);
         return;
     }
 
     const origem = perguntas[atual];
     const chegada = perguntas[destino];
-
     const mudouDeCaminho = origem.caminho !== chegada.caminho;
 
-    // CONFERIR TROCAS DE NARRATIVA
-
-    if (
-        atual !== 0 &&
-        mudouDeCaminho &&
-        opcaoSelecionada.tipo !== "trocar"
-    ) {
+    // A primeira pergunta pode iniciar qualquer uma das narrativas.
+    // Depois dela, só uma alternativa do tipo trocar pode mudar de caminho.
+    if (atual !== 0 && mudouDeCaminho && opcaoSelecionada.tipo !== "trocar") {
         console.error("Mudança de caminho sem o tipo trocar.");
         return;
     }
 
-    if (
-        opcaoSelecionada.tipo === "trocar" &&
-        !mudouDeCaminho
-    ) {
+    // Uma alternativa do tipo trocar deve apontar para outro caminho.
+    if (opcaoSelecionada.tipo === "trocar" && !mudouDeCaminho) {
         console.error("A troca deve levar a outro caminho.");
         return;
     }
-
-    // REGISTRAR ESCOLHA
 
     const afirmacao = aleatorio(opcaoSelecionada.afirmacao);
 
@@ -248,6 +240,9 @@ function mostraGameOver(mensagem) {
         historiaFinal;
 
     botaoJogarNovamente.textContent = "Recomeçar do início";
+    botaoJogarNovamente.style.display = "inline-block";
+    botaoCreditos.style.display = "none";
+    telaCreditos.style.display = "none";
 }
 
 // CONTINUAR PAUSA
@@ -262,14 +257,49 @@ function continuarPausa() {
         return;
     }
 
-    tituloPausa.textContent = "ETAPA CONCLUÍDA";
+    mostraTheEnd();
+}
 
-    textoPausa.textContent =
-        "Você concluiu esta etapa da narrativa!\n\n" +
-        "A conclusão definitiva da sua missão será " +
-        "disponibilizada na Parte 6 do projeto.";
+// MOSTRAR THE END
 
-    botaoContinuar.style.display = "none";
+function mostraTheEnd() {
+
+    if (faseDaPartida !== "jogando") {
+        return;
+    }
+
+    faseDaPartida = "vitoria";
+
+    caixaPausa.style.display = "none";
+    caixaResultado.style.display = "block";
+
+    tituloResultado.textContent = "THE END";
+
+    textoResultado.textContent =
+        "Você concluiu a missão e refletiu sobre os usos responsáveis da inteligência artificial.\n\n" +
+        "Seu percurso nesta partida:\n" +
+        historiaFinal;
+
+    botaoJogarNovamente.style.display = "none";
+    botaoCreditos.style.display = "inline-block";
+    telaCreditos.style.display = "none";
+}
+
+// MOSTRAR CRÉDITOS
+
+function mostraCreditos() {
+
+    if (faseDaPartida !== "vitoria") {
+        return;
+    }
+
+    faseDaPartida = "creditos";
+
+    telaInicial.style.display = "none";
+    caixaPerguntas.style.display = "none";
+    caixaAlternativas.style.display = "none";
+    caixaResultado.style.display = "none";
+    telaCreditos.style.display = "block";
 }
 
 // ESTADO INICIAL
